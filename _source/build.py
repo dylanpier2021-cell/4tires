@@ -276,11 +276,11 @@ def page(path, title, desc, body, depth, active="", schemas=(), canonical=None, 
     sch = "".join(f'<script type="application/ld+json">{json.dumps(s,separators=(",",":"))}</script>' for s in [biz_schema(),*schemas])
     def cur(k): return ' aria-current="page"' if active==k else ""
     svc_links = "".join(f'<a href="{p}services/{s["slug"]}.html">{E(s["name"])}<span>→</span></a>' for s in SERVICES)
-    area_links = "".join(f'<a href="{p}areas/{a["slug"]}.html">{E(a["name"])}<span>{a["miles"]} mi</span></a>' for a in AREAS if a["slug"]!="i-74-travelers")
+    area_links = "".join(f'<a href="{p}areas/{a["slug"]}.html">{E(a["name"])}<span>{"home" if a["slug"]=="champaign" else a["miles"]+" mi"}</span></a>' for a in AREAS if a["slug"]!="i-74-travelers")
     mob_svc = "".join(f'<a href="{p}services/{s["slug"]}.html">{E(s["name"])}</a>' for s in SERVICES)
     mob_area = "".join(f'<a href="{p}areas/{a["slug"]}.html">{E(a["name"])}</a>' for a in AREAS)
     foot_svc = "".join(f'<li><a href="{p}services/{s["slug"]}.html">{E(s["name"])}</a></li>' for s in SERVICES)
-    foot_area = "".join(f'<li><a href="{p}areas/{a["slug"]}.html">Tires in {E(a["name"])}</a></li>' for a in AREAS)
+    foot_area = "".join(f'<li><a href="{p}areas/{a["slug"]}.html">{E(a["name"]) if a["slug"]=="i-74-travelers" else "Tires in "+E(a["name"])}</a></li>' for a in AREAS)
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -590,7 +590,7 @@ def area_page(a):
     h1 = "Flat on the <span class='hl'>interstate?</span>" if is_trav else f"Tires for <span class='hl'>{E(nm)}</span> drivers."
     svc="".join(f'<a class="pill" href="{p}services/{s["slug"]}.html">{E(s["name"])}</a>' for s in SERVICES)
     near="".join(f"<li>{E(x)}</li>" for x in a["near"])
-    others="".join(f'<a class="area" href="{x["slug"]}.html"><div><strong>{E(x["name"])}</strong><span>{x["miles"]} mi</span></div><i>→</i></a>' for x in AREAS if x["slug"]!=a["slug"])
+    others="".join(f'<a class="area" href="{x["slug"]}.html"><div><strong>{E(x["name"])}</strong><span>{"On Prospect Ave" if x["slug"]=="champaign" else ("Exit 181" if x["slug"]=="i-74-travelers" else x["miles"]+" mi")}</span></div><i>→</i></a>' for x in AREAS if x["slug"]!=a["slug"])
     faq=[(f"How far is 4 Big Tires from {nm}?" if not is_trav else "How close are you to the interstate?", (f"We're {a['miles']} miles away at 1306 N Prospect Ave, Champaign. {a['route']}" if a['slug']!='champaign' else "We're at 1306 N Prospect Ave in Champaign, just south of the I-74 Prospect Ave exit.") if not is_trav else a["route"]),
          ("Do I need an appointment?","No. Walk in any day — Mon–Sat 9 AM–7 PM, Sunday 10 AM–4 PM."),
          ("Can you check if you have my tire size before I drive over?",f"Yes. Call or text {BIZ['phone']} with your size and we'll check new and used stock and hold it for you."),
@@ -702,7 +702,7 @@ def sitemap_page():
 <section class="sec"><div class="wrap"><div class="foot-grid" style="grid-template-columns:repeat(3,1fr)">
 <div><h4>Main pages</h4><ul>{col(core)}</ul></div>
 <div><h4>Services</h4><ul>{col([(x["name"],"services/"+x["slug"]+".html") for x in SERVICES])}</ul></div>
-<div><h4>Areas</h4><ul>{col([("Tires in "+x["name"],"areas/"+x["slug"]+".html") for x in AREAS])}</ul></div>
+<div><h4>Areas</h4><ul>{col([(x["name"] if x["slug"]=="i-74-travelers" else "Tires in "+x["name"],"areas/"+x["slug"]+".html") for x in AREAS])}</ul></div>
 </div><p style="margin-top:40px;color:var(--mute)">XML sitemap for search engines: <a class="hl" href="sitemap.xml">sitemap.xml</a></p></div></section>'''
     return page("sitemap.html","Sitemap | 4 Big Tires","All pages on the 4 Big Tires website: services, service areas, reviews, FAQ and contact.",body,0)
 
