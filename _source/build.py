@@ -5,7 +5,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
-DOMAIN = "https://4bigtire.com"
+DOMAIN = "https://www.4bigtire.com"
 BIZ = dict(
     name="4 Big Tires", phone="(217) 552-1558", tel="+12175521558", email="4bigtires.il@gmail.com",
     street="1306 N Prospect Ave", city="Champaign", state="IL", zip="61820",
@@ -607,7 +607,7 @@ def area_page(a):
   <h2>Tire services for {E(nm)}</h2>
   <p>Everything is done in-house at our Champaign shop, usually while you wait. Used tires start at $45 mounted and balanced, and we stock new tires in all major brands.</p>
   <div class="pill-row">{svc}</div>
-  <h2>Why {E(nm) if not is_trav else "travelers"} choose us</h2>
+  <h2>Why {E(nm)+" drivers" if not is_trav else "travelers"} choose us</h2>
   <ul class="check"><li>Family-owned since 2014 — not a chain</li><li>No upselling: we tell you what you actually need</li><li>Walk-ins welcome, open seven days</li><li>{BIZ['rating']}★ average from {BIZ['reviews']} Google reviews</li></ul>
   <h2>FAQ</h2>{faq_block(faq)}
 </article>{side_block(p)}</div></section>
