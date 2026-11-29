@@ -287,6 +287,7 @@ def page(path, title, desc, body, depth, active="", schemas=(), canonical=None, 
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{canonical}">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="4 Big Tires">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{DOMAIN}/img/og.jpg">
@@ -345,7 +346,7 @@ def page(path, title, desc, body, depth, active="", schemas=(), canonical=None, 
     <div><h4>Services</h4><ul>{foot_svc}</ul></div>
     <div><h4>Areas</h4><ul>{foot_area}</ul></div>
     <div><h4>Company</h4><ul>
-      <li><a href="{p}about.html">About us</a></li><li><a href="{p}reviews.html">Reviews</a></li><li><a href="{p}faq.html">FAQ</a></li><li><a href="{p}contact.html">Contact</a></li>
+      <li><a href="{p}about.html">About us</a></li><li><a href="{p}reviews.html">Reviews</a></li><li><a href="{p}faq.html">FAQ</a></li><li><a href="{p}contact.html">Contact</a></li><li><a href="{p}sitemap.html">Sitemap</a></li>
       <li><a href="{BIZ['fb']}" target="_blank" rel="noopener">Facebook</a></li><li><a href="{BIZ['nextdoor']}" target="_blank" rel="noopener">Nextdoor</a></li><li><a href="{BIZ['yelp']}" target="_blank" rel="noopener">Yelp</a></li>
     </ul></div>
   </div>
@@ -693,6 +694,18 @@ def contact():
 {visit_block(p)}'''
     return page("contact.html","Contact 4 Big Tires | (217) 552-1558 — 1306 N Prospect Ave, Champaign","Contact 4 Big Tires in Champaign, IL. Call or text (217) 552-1558, visit 1306 N Prospect Ave, or request a tire quote online. Open 7 days.",body,0,"contact",[crumbs_schema([("Home","/"),("Contact","/contact")])])
 
+def sitemap_page():
+    p=""
+    core=[("Home","index.html"),("Services","services.html"),("Areas we serve","areas.html"),("About","about.html"),("Reviews","reviews.html"),("FAQ","faq.html"),("Contact","contact.html")]
+    col=lambda items:"".join(f'<li><a href="{u}">{E(n)}</a></li>' for n,u in items)
+    body=f'''<section class="phero"><div class="wrap">{crumbs_html([("Home","/"),("Sitemap","")],p)}<span class="eyebrow">Sitemap</span><h1>Every <span class="hl">page.</span></h1></div></section>
+<section class="sec"><div class="wrap"><div class="foot-grid" style="grid-template-columns:repeat(3,1fr)">
+<div><h4>Main pages</h4><ul>{col(core)}</ul></div>
+<div><h4>Services</h4><ul>{col([(x["name"],"services/"+x["slug"]+".html") for x in SERVICES])}</ul></div>
+<div><h4>Areas</h4><ul>{col([("Tires in "+x["name"],"areas/"+x["slug"]+".html") for x in AREAS])}</ul></div>
+</div><p style="margin-top:40px;color:var(--mute)">XML sitemap for search engines: <a class="hl" href="sitemap.xml">sitemap.xml</a></p></div></section>'''
+    return page("sitemap.html","Sitemap | 4 Big Tires","All pages on the 4 Big Tires website: services, service areas, reviews, FAQ and contact.",body,0)
+
 def notfound():
     body=f'''<section class="notfound"><div class="wrap"><span class="eyebrow">404</span><h1 style="margin:16px 0">Flat <span class="hl">page.</span></h1><p class="lead" style="margin:0 auto 26px">This page doesn't exist — but we can still fix your tire.</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-y" href="/">Go home</a><a class="btn btn-o" href="tel:{BIZ['tel']}">Call {BIZ['phone']}</a></div></div></section>'''
     return page("404.html","Page not found | 4 Big Tires","Page not found.",body,0)
@@ -706,7 +719,7 @@ def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT,"assets"),os.path.join(OUT,"assets"))
     shutil.copytree(os.path.join(ROOT,"img"),os.path.join(OUT,"img"))
-    pages={"index.html":home(),"services.html":services_hub(),"areas.html":areas_hub(),"about.html":about(),"reviews.html":reviews_page(),"faq.html":faq_page(),"contact.html":contact(),"404.html":notfound()}
+    pages={"index.html":home(),"services.html":services_hub(),"areas.html":areas_hub(),"about.html":about(),"reviews.html":reviews_page(),"faq.html":faq_page(),"contact.html":contact(),"404.html":notfound(),"sitemap.html":sitemap_page()}
     for s in SERVICES: pages[f"services/{s['slug']}.html"]=service_page(s)
     for a in AREAS: pages[f"areas/{a['slug']}.html"]=area_page(a)
     for k,v in pages.items(): write(k,v)
