@@ -36,25 +36,25 @@ IC = {
 
 # ---------------------------------------------------------------- services
 SERVICES = [
- dict(slug="used-tires", icon="used", name="Used Tires", short="Inspected used tires with real tread left — from $45, mounted & balanced.",
-  title="Used Tires in Champaign, IL — From $45 Mounted & Balanced",
-  desc="Quality inspected used tires in Champaign, IL from $45 with mounting and balancing included. Fresh stock daily, walk-ins welcome. 4 Big Tires, 1306 N Prospect Ave.",
+ dict(slug="used-tires", icon="used", name="Used Tires", short="Inspected used tires with real tread left — affordable, mounted & balanced.",
+  title="Used Tires in Champaign, IL — Inspected, Affordable, Mounted & Balanced",
+  desc="Quality inspected used tires in Champaign, IL at affordable prices, with mounting and balancing included. Fresh stock daily, walk-ins welcome. 4 Big Tires, 1306 N Prospect Ave.",
   h1="Used tires that still have <span class='hl'>miles</span> in them.",
-  lead="Every used tire on our rack is hand-inspected for tread depth, sidewall damage, age and repairs before it's sold. Prices start at $45 — and that includes mounting and balancing.",
-  price="From $45", time="~20 min",
+  lead="Every used tire on our rack is hand-inspected for tread depth, sidewall damage, age and repairs before it's sold. Prices are affordable — and they include mounting and balancing.",
+  price="Call or text for price", time="~20 min",
   body=[
    ("h2","Big savings, no gamble"),
    ("p","A good used tire is one of the smartest ways to keep a car safe without paying new-tire prices. The trick is knowing which used tires are worth buying — and that's what we've been doing in Champaign since 2014. We don't sell bald tires, plugged sidewalls, or tires that are dry-rotted. If we wouldn't put it on our own car, it doesn't go on the rack."),
    ("h3","Every used tire is checked for"),
    ("ul",["Tread depth — measured with a gauge, not eyeballed","Sidewall cuts, bubbles, bulges and cracking","Previous repairs (no sidewall or shoulder repairs, ever)","DOT date code, so you know how old the rubber is","Even wear across the tread and an intact bead"]),
    ("gauge",None),
-   ("h2","What's included at $45"),
+   ("h2","What's included"),
    ("p","Our used tire price includes mounting on your wheel and computer balancing. Need a new valve stem or TPMS service? We'll tell you before we do it — no surprise add-ons at the register."),
    ("callout","Stock changes every day. Text or call us your tire size (it's on your sidewall, like 225/65R17) and we'll tell you what's on the rack and hold a set for you."),
    ("h2","Pairs, sets, and singles"),
    ("p","Need just one to match the other three? We'll do our best to match brand and tread depth so your car drives even. For all-wheel-drive vehicles we'll talk you through tread-matching, since a big difference between tires can stress the drivetrain."),
   ],
-  faq=[("How much are used tires at 4 Big Tires?","Used tires start at $45 each, and that price includes mounting and balancing. Larger truck and SUV sizes and low-profile sizes cost more — call or text your size for an exact price."),
+  faq=[("How much are used tires at 4 Big Tires?","Used tire prices depend on size and tread, and include mounting and balancing. Call or text your size to (217) 552-1558 for an exact price."),
        ("Are used tires safe?","A properly inspected used tire with good tread, no sidewall damage and no unsafe repairs is safe for daily driving. We check every tire before it goes on the rack and won't sell tires we wouldn't run ourselves."),
        ("Can you hold a used tire for me?","Yes. Call (217) 552-1558 or text us your size and we'll hold a matching tire or set while you head over."),
        ("Do I need an appointment?","No. We're walk-in, first-come first-served, open every day.")]),
@@ -232,7 +232,7 @@ REVIEWS = [
 FAQ_GENERAL = [
  ("Do I need an appointment?","No. We're walk-in only, first-come first-served, seven days a week. Calling ahead helps if you want us to check stock for your size."),
  ("What are your hours?","Monday through Saturday 9 AM–7 PM, Sunday 10 AM–4 PM."),
- ("How much do used tires cost?","Used tires start at $45 each, mounted and balanced. Larger and low-profile sizes cost more — call or text your size for an exact price."),
+ ("How much do used tires cost?","Prices depend on your tire size and tread depth, and include mounting and balancing. Call or text your size for an exact price."),
  ("Where are you located?","1306 N Prospect Ave, Champaign, IL 61820 — just south of the I-74 Prospect Ave exit (Exit 181)."),
  ("Do you sell new tires too?","Yes. We carry and order all major brands, and most sizes are available same-day or next."),
  ("How long does a flat repair take?","Usually about 15–20 minutes once your car is in the bay."),
@@ -369,7 +369,7 @@ def svc_cards(p, feature=True):
     cards=[]
     for i,s in enumerate(SERVICES):
         if feature and s["slug"]=="used-tires":
-            cards.append(f'<a class="svc feature rv" href="{p}services/{s["slug"]}.html"><span class="num">0{i+1} / Most popular</span><div class="big">$45</div><h3>Used tires, mounted &amp; balanced</h3><p>Hand-inspected used tires with plenty of tread. New stock every day — text us your size and we\'ll hold a set.</p><span class="go">Shop used tires</span></a>')
+            cards.append(f'<a class="svc feature rv" href="{p}services/{s["slug"]}.html"><span class="num">0{i+1} / Most popular</span><div class="big">Used</div><h3>Tires, mounted &amp; balanced</h3><p>Hand-inspected used tires with plenty of tread. New stock every day — text us your size and we\'ll hold a set.</p><span class="go">Shop used tires</span></a>')
         else:
             wide = " wide" if (feature and s["slug"]=="same-day-tire-service") else ""
             if wide:
@@ -462,7 +462,7 @@ def render_body(parts):
 # ---------------------------------------------------------------- pages
 def home():
     p=""
-    ticker_items = ["Used tires from $45","New tires","Flat repair","Mounting & balancing","Rotation","TPMS","Brakes","Walk-ins welcome","Open 7 days"]
+    ticker_items = ["Quality used tires","New tires","Flat repair","Mounting & balancing","Rotation","TPMS","Brakes","Walk-ins welcome","Open 7 days"]
     tick = "".join(f"<span>{E(t)}</span>" for t in ticker_items*2)
     body=f'''
 <section class="hero photo">
@@ -477,7 +477,7 @@ def home():
         <div class="chips"><span class="chip"><span class="stars">★★★★★</span><b>{BIZ['rating']}</b> · {BIZ['reviews']} Google reviews</span><span class="chip"><b>Walk-ins</b> welcome</span><span class="chip">Open <b>7 days</b></span></div>
       </div>
       <div class="hero-side">
-        <div class="glass red"><small>Used tires from</small><strong>$45</strong><em>Mounted &amp; balanced</em></div>
+        <div class="glass red"><small>Quality used tires</small><strong>In stock</strong><em>Mounted &amp; balanced</em></div>
         <div class="glass"><small>Most jobs</small><strong>~20 min</strong></div>
       </div>
     </div>
@@ -486,7 +486,7 @@ def home():
 <div class="ticker" aria-hidden="true"><div class="ticker-track">{tick}</div></div>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">What we do</span><h2>Everything your tires <span class="hl">need.</span></h2></div><p>From a $45 used tire to a full set of new ones, a nail in the tread to a squealing brake — done right, done fast, priced fair.</p></div>
+  <div class="sec-head"><div><span class="eyebrow">What we do</span><h2>Everything your tires <span class="hl">need.</span></h2></div><p>From a quality used tire to a full set of new ones, a nail in the tread to a squealing brake — done right, done fast, priced fair.</p></div>
   {svc_cards(p)}
 </div></section>
 
@@ -542,7 +542,7 @@ def home():
 </div></section>
 {cta_block(p)}'''
     return page("index.html","4 Big Tires | New & Used Tires in Champaign, IL — Open 7 Days",
-        "Family-owned tire shop in Champaign, IL since 2014. Used tires from $45 mounted & balanced, new tires, flat repair, balancing, TPMS & brakes. Walk-ins welcome. (217) 552-1558.",
+        "Family-owned tire shop in Champaign, IL since 2014. Affordable used tires, new tires, flat repair, balancing, TPMS & brakes. Walk-ins welcome. (217) 552-1558.",
         body,0,"",[faq_schema(FAQ_GENERAL[:5])],canonical=DOMAIN+"/")
 
 def service_page(s):
@@ -586,7 +586,7 @@ def area_page(a):
     nm = a["name"]
     title = ("Tire Shop Near I-74 & I-57 in Champaign, IL — Walk-In, Open 7 Days" if is_trav else f"Tires in {nm}, IL — New & Used Tires Near {nm}") + " | 4 Big Tires"
     desc = (f"Flat tire or low-pressure alert on I-74 or I-57? 4 Big Tires is minutes from Exit 181 in Champaign — walk-in, open 7 days. (217) 552-1558." if is_trav
-            else f"Looking for tires near {nm}, IL? 4 Big Tires in Champaign sells used tires from $45 mounted & balanced, new tires, flat repair and brakes. Walk-ins welcome, open 7 days.")
+            else f"Looking for tires near {nm}, IL? 4 Big Tires in Champaign sells affordable used tires, new tires, flat repair and brakes. Walk-ins welcome, open 7 days.")
     h1 = "Flat on the <span class='hl'>interstate?</span>" if is_trav else f"Tires for <span class='hl'>{E(nm)}</span> drivers."
     svc="".join(f'<a class="pill" href="{p}services/{s["slug"]}.html">{E(s["name"])}</a>' for s in SERVICES)
     near="".join(f"<li>{E(x)}</li>" for x in a["near"])
@@ -594,18 +594,18 @@ def area_page(a):
     faq=[(f"How far is 4 Big Tires from {nm}?" if not is_trav else "How close are you to the interstate?", (f"We're {a['miles']} miles away at 1306 N Prospect Ave, Champaign. {a['route']}" if a['slug']!='champaign' else "We're at 1306 N Prospect Ave in Champaign, just south of the I-74 Prospect Ave exit.") if not is_trav else a["route"]),
          ("Do I need an appointment?","No. Walk in any day — Mon–Sat 9 AM–7 PM, Sunday 10 AM–4 PM."),
          ("Can you check if you have my tire size before I drive over?",f"Yes. Call or text {BIZ['phone']} with your size and we'll check new and used stock and hold it for you."),
-         ("How much are used tires?","Used tires start at $45 each, mounted and balanced.")]
+         ("How much are used tires?","Prices depend on size and tread and include mounting and balancing. Call or text your size for an exact quote.")]
     body=f'''<section class="phero"><div class="wrap">{crumbs_html([("Home","/"),("Areas","/areas.html"),(nm,"")],p)}
   <div class="phero-grid"><div><span class="eyebrow">{E(a["county"])}</span><h1>{h1}</h1><p class="lead">{E(a["intro"])}</p>
     <div class="hero-ctas" style="margin:28px 0 0"><a class="btn btn-y" href="tel:{BIZ['tel']}">{IC['phone']}Call {BIZ['phone']}</a><a class="btn btn-o" href="{BIZ['maps']}" target="_blank" rel="noopener">Directions</a></div></div>
-  <div class="quick"><dl><div><dt>Distance</dt><dd>{"On Prospect Ave" if a["slug"]=="champaign" else E(a["miles"])+(" miles" if a["miles"][0].isdigit() or a["miles"].startswith("about") else "")}</dd></div><div><dt>Address</dt><dd>{BIZ['street']}, Champaign</dd></div><div><dt>Hours</dt><dd>Mon–Sat 9–7 · Sun 10–4</dd></div><div><dt>Used tires</dt><dd>From $45 mounted &amp; balanced</dd></div></dl><a class="btn btn-y" href="sms:{BIZ['tel']}?&body={E('Hi 4 Big Tires, I am coming from '+nm+'. Do you have my size?')}">{IC['msg']}Text your size</a></div></div>
+  <div class="quick"><dl><div><dt>Distance</dt><dd>{"On Prospect Ave" if a["slug"]=="champaign" else E(a["miles"])+(" miles" if a["miles"][0].isdigit() or a["miles"].startswith("about") else "")}</dd></div><div><dt>Address</dt><dd>{BIZ['street']}, Champaign</dd></div><div><dt>Hours</dt><dd>Mon–Sat 9–7 · Sun 10–4</dd></div><div><dt>Used tires</dt><dd>In stock daily, mounted &amp; balanced</dd></div></dl><a class="btn btn-y" href="sms:{BIZ['tel']}?&body={E('Hi 4 Big Tires, I am coming from '+nm+'. Do you have my size?')}">{IC['msg']}Text your size</a></div></div>
 </div></section>
 <section class="sec"><div class="wrap split"><article class="prose">
   <h2>Getting here from {E(nm)}</h2><p>{E(a["route"])} Look for the 4 Big Tires sign — bays marked New &amp; Used Tires, Repair and Brakes.</p>
   <div class="callout"><p>{E(a["note"])}</p></div>
   <h2>Who we serve {("near the interstate" if is_trav else "in and around "+E(nm))}</h2><ul class="check">{near}</ul>
   <h2>Tire services for {E(nm)}</h2>
-  <p>Everything is done in-house at our Champaign shop, usually while you wait. Used tires start at $45 mounted and balanced, and we stock new tires in all major brands.</p>
+  <p>Everything is done in-house at our Champaign shop, usually while you wait. Our used tires come mounted and balanced at fair prices, and we stock new tires in all major brands.</p>
   <div class="pill-row">{svc}</div>
   <h2>Why {E(nm)+" drivers" if not is_trav else "travelers"} choose us</h2>
   <ul class="check"><li>Family-owned since 2014 — not a chain</li><li>No upselling: we tell you what you actually need</li><li>Walk-ins welcome, open seven days</li><li>{BIZ['rating']}★ average from {BIZ['reviews']} Google reviews</li></ul>
@@ -643,7 +643,7 @@ def about():
 <section class="sec light"><div class="wrap"><div class="why-grid">
   <div class="why"><div class="n">2014</div><h3>Founded</h3><p>On North Prospect, Champaign.</p></div>
   <div class="why"><div class="n">{BIZ['rating']}★</div><h3>Rated</h3><p>Average across {BIZ['reviews']} Google reviews.</p></div>
-  <div class="why"><div class="n">$45</div><h3>Used tires from</h3><p>Mounted &amp; balanced.</p></div>
+  <div class="why"><div class="n">Daily</div><h3>New used-tire stock</h3><p>Mounted &amp; balanced.</p></div>
   <div class="why"><div class="n">7</div><h3>Days a week</h3><p>Walk-ins always welcome.</p></div>
 </div></div></section>
 {reviews_block(p,4)}{cta_block(p,"Come see <br>the new shop.")}'''
